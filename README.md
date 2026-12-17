@@ -2,6 +2,8 @@
 
 > **A privacy-focused React 18 & TypeScript PWA with Apple iOS aesthetics that tracks TV episodes and movies in real time using open web APIs and client-side IndexedDB storage.**
 
+**Live App:** [https://cinemart-nu.vercel.app/](https://cinemart-nu.vercel.app/)
+
 CineMart helps you track every TV series and film you watch—surfacing what is ready to watch right now, what is airing tonight and upcoming, and detailed watch-time analytics down to individual shows—with **no account required** and **zero API key setup**.
 
 ---
@@ -74,6 +76,16 @@ npm run preview
 | `3` | Switch to **Library** |
 | `4` | Switch to **Discover** |
 | `5` | Switch to **Stats & Diary** |
+
+---
+
+## How Local Storage & Stats Work (No Login Required)
+
+CineMart stores all user data directly in your browser—scoped to the site origin (e.g., `https://cinemart-nu.vercel.app`)—using dual-layer persistence:
+
+1. **IndexedDB (Primary)** via `idb-keyval` and **LocalStorage (Fallback)** under the keys `cinemart_library`, `cinemart_diary`, and `cinemart_settings`.
+2. **Real-Time Computed Stats**: Watch stats are not stored as separate static counters; they are dynamically derived on load from your saved `library` (`watchedEpisodes`) and episode/movie runtimes, ensuring counts, percentages, and per-show watch times always stay consistent.
+3. **Portability**: Because browser storage is tied to a specific device and browser profile (and cleared if site data is wiped), **Settings & Data** includes one-click **Backup to JSON** (`cinemart-backup-YYYY-MM-DD.json`) and **Restore JSON** so you can move your library between devices anytime.
 
 ---
 
