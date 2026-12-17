@@ -62,7 +62,7 @@ export const Navbar: React.FC = () => {
           <button
             onClick={() => setActiveTab('up-next')}
             className="flex items-center gap-2.5 group focus:outline-none"
-            aria-label="Up Next home"
+            aria-label="CineMart home"
           >
             {/* Apple-styled app sticker icon */}
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-[11px] sm:rounded-[12px] bg-gradient-to-tr from-[#007AFF] via-[#0A84FF] to-[#5AC8FA] flex items-center justify-center shadow-lg shadow-ios-blue/25 ring-1 ring-white/30 group-hover:scale-105 transition-transform duration-200">
@@ -74,7 +74,7 @@ export const Navbar: React.FC = () => {
             <div className="flex flex-col text-left">
               <div className="flex items-center gap-1.5">
                 <span className="font-extrabold tracking-tight text-base sm:text-lg text-white dark:text-white text-neutral-900 leading-none">
-                  Up Next
+                  CineMart
                 </span>
                 <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-white/10 dark:bg-white/10 bg-black/5 text-neutral-400 dark:text-neutral-400 text-neutral-600 border border-white/5 dark:border-white/5 border-black/5">
                   TV & Films

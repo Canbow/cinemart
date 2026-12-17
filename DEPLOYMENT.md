@@ -1,6 +1,6 @@
-# Deployment Guide: Up Next Web Application
+# Deployment Guide: CineMart Web Application
 
-This guide outlines how to deploy the **Up Next** TV show and movie tracker to any web hosting platform in under 2 minutes.
+This guide outlines how to deploy the **CineMart** TV show and movie tracker to any web hosting platform in under 2 minutes.
 
 Because the app is a pure, client-side static web application with **zero server dependencies** and uses free public APIs (**TVMaze** + **Cinemeta**), it can be deployed on any static host for **100% free**.
 
@@ -74,10 +74,10 @@ A multi-stage `Dockerfile` and optimized `nginx.conf` with gzip and security hea
 ### Build and Run Locally:
 ```bash
 # Build the Docker image
-docker build -t up-next-web .
+docker build -t cinemart-web .
 
 # Run container on port 8080
-docker run -d -p 8080:80 --name up-next up-next-web
+docker run -d -p 8080:80 --name cinemart cinemart-web
 ```
 Open `http://localhost:8080` in your browser.
 

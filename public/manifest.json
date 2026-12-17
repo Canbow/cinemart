@@ -1,7 +1,7 @@
 {
-  "name": "Up Next — TV Show & Episode Tracker",
-  "short_name": "Up Next",
-  "description": "Never miss an episode. Up Next tracks what's ready now, what's coming up, and where you left off.",
+  "name": "CineMart — TV Show & Movie Tracker",
+  "short_name": "CineMart",
+  "description": "Never miss an episode. CineMart tracks what's ready now, what's coming up, and where you left off.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#08080a",

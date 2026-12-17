@@ -62,7 +62,7 @@ export const ReadyNowView: React.FC = () => {
             Never miss an episode.
           </h2>
           <p className="text-sm sm:text-base text-neutral-400 dark:text-neutral-400 text-neutral-600 mt-2 max-w-md mx-auto leading-relaxed">
-            Up Next keeps track of what's ready now, what's coming up, and where you left off. 100% free, private, no account required.
+            CineMart keeps track of what's ready now, what's coming up, and where you left off. 100% free, private, no account required.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
             <button

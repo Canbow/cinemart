@@ -1,9 +1,9 @@
 import { get, set } from 'idb-keyval';
 import { TrackedShow, DiaryEntry, AppSettings } from '../types';
 
-const LIBRARY_KEY = 'upnext_library';
-const DIARY_KEY = 'upnext_diary';
-const SETTINGS_KEY = 'upnext_settings';
+const LIBRARY_KEY = 'cinemart_library';
+const DIARY_KEY = 'cinemart_diary';
+const SETTINGS_KEY = 'cinemart_settings';
 
 const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
@@ -14,15 +14,19 @@ const DEFAULT_SETTINGS: AppSettings = {
 
 // Safe wrapper that tries IndexedDB and falls back to LocalStorage
 async function safeGet<T>(key: string, defaultValue: T): Promise<T> {
+  const legacyKey = key.replace('cinemart_', 'upnext_');
   try {
     const val = await get<T>(key);
     if (val !== undefined && val !== null) return val;
+    // Check legacy key
+    const legacyVal = await get<T>(legacyKey);
+    if (legacyVal !== undefined && legacyVal !== null) return legacyVal;
   } catch (err) {
     console.warn(`IndexedDB get failed for ${key}, checking localStorage:`, err);
   }
 
   try {
-    const local = localStorage.getItem(key);
+    const local = localStorage.getItem(key) || localStorage.getItem(legacyKey);
     if (local) return JSON.parse(local);
   } catch (err) {
     console.warn(`localStorage get failed for ${key}:`, err);
@@ -98,7 +102,7 @@ export function downloadBackupFile(jsonString: string): void {
   const a = document.createElement('a');
   const dateStr = new Date().toISOString().split('T')[0];
   a.href = url;
-  a.download = `up-next-backup-${dateStr}.json`;
+  a.download = `cinemart-backup-${dateStr}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

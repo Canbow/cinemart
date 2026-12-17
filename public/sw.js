@@ -1,4 +1,4 @@
-const CACHE_NAME = 'upnext-cache-v1';
+const CACHE_NAME = 'cinemart-cache-v1';
 const STATIC_ASSETS = ['/', '/index.html', '/manifest.json'];
 
 self.addEventListener('install', event => {

@@ -1,4 +1,4 @@
-# Multi-stage production build for Up Next
+# Multi-stage production build for CineMart
 # Stage 1: Build
 FROM node:20-alpine AS builder
 
